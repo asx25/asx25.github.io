@@ -1,49 +1,174 @@
-<！doctypedoctype</>超文本标记语言>
-编写的简单网页，包含文本、图片和链接等元素。 超文本标记语言 朗="zh-CN">
-<头>
-<元字符集="UTF-8">
-<元名称=“视口”内容=“宽度=设备宽度，初始比例==“视口”内容=“宽度=设备宽度，初始比例=1.0”>”>
-<! -- 网页标题 -->
-<标题>我的第一个我的第一个超文本标记语言网页网页</标题>
-<！--简单的内联CSS样式-->
-<风格>
-正文{
-字体系列："微软雅黑"，无衬线
-最大宽度：800px；
-页边距：0自动；
-填料：20px；
-背景色：#f5f5f5；
-}
-H1{
-颜色：#2c3e50；
-文本对齐：居中；
-}
-.{
-背景色：白色；
-填料：20px；
-边界半径：8px；
-盒子-影子:0010pxRGBA(0,0,0,0.1);
-}
-IMG{
-最大宽度：100%；
-高度：自动；
-边界半径：4px；
-}
-</风格>
-</头>
-<身体>
-<H1>欢迎来到我的网页</H1>
-<div班级="内容">
-<H2>一、基础介绍</H2>
-<p>这是一个用这是一个用超文本标记语言+CSS编写的简单网页，包含文本、图片和链接等元素。+CSS编写的简单网页，包含文本、图片和链接等元素。<//p>
+<！<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的第一个动态网页</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<H2>二、展示图片</H2>H2>二、展示图片</H2>
-<! -- 替换为你自己的图片链接 -->
-<IMGsrc="https://picsum.photos/800/400"alt="示例图片">IMGsrc="https://picsum.photos/800/400"alt="示例图片">
+        body {
+            /* 使用背景图片并设置样式 */
+            background-image: url('http://logo.kf.waterchisato.top/tybj.jpg');
+            background-size: cover;          /* 图片覆盖整个屏幕 */
+            background-position: center;     /* 图片居中显示 */
+            background-attachment: fixed;    /* 背景固定不滚动 */
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7); /* 文字阴影 */
+        }
 
-<H2>三、外部链接</H2>H2>三、外部链接</H2>
-<! -- 跳转至百度首页 -->
-<p>访问<一个href="https://www.baidu.com"目标="_空白">百度</一个>搜索更多内容</p>P>访问<一个href="https://www.baidu.com"目标="_空白">百度</一个>搜索更多内容</p>
-</div>div>div>div>
-</身体>身体>
-</超文本标记语言>
+        /* 内容容器样式 */
+        .container {
+            background: rgba(0, 0, 0, 0.5); /* 半透明黑色背景 */
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);     /* 毛玻璃效果 */
+            text-align: center;
+            max-width: 80%;
+            transition: all 0.3s ease;
+        }
+
+        /* 标题样式 */
+        h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            color: #ff6700; /* 小米橙色 */
+            animation: glow 2s infinite alternate; /* 发光动画 */
+        }
+
+        /* 段落样式 */
+        p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            background: linear-gradient(45deg, #ff6700, #ff9e00);
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin: 10px;
+        }
+
+        /* 按钮悬停效果 */
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 103, 0, 0.4);
+        }
+
+        /* 按钮点击效果 */
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* 动态文字区域 */
+        .dynamic-text {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            min-height: 50px;
+            font-weight: bold;
+        }
+
+        /* 发光动画 */
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #ff6700; }
+            to { text-shadow: 0 0 20px #ff6700, 0 0 30px #ff6700; }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 600px) {
+            h1 { font-size: 2em; }
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 我的第一个动态网页 🎉</h1>
+        <p>这是一个包含CSS动画和JavaScript交互的网页！</p>
+        
+        <div>
+            <button class="btn" onclick="showMessage()">点击我</button>
+            <button class="btn" onclick="changeText()">改变文字</button>
+            <button class="btn" onclick="randomColor()">随机颜色</button>
+        </div>
+
+        <div class="dynamic-text" id="dynamicText">
+            等待交互...
+        </div>
+    </div>
+
+    <script>
+        // 显示欢迎消息
+        function showMessage() {
+            const messages = [
+                "欢迎来到我的第一个网页！",
+                "你点击了按钮！真棒！",
+                "CSS和JS让网页更生动！",
+                "继续学习，你会更棒！"
+            ];
+            const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('dynamicText').textContent = randomMsg;
+            
+            // 添加点击特效
+            document.body.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                document.body.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        // 改变文字内容
+        function changeText() {
+            const textElement = document.getElementById('dynamicText');
+            textElement.innerHTML = "✨ 这是通过JavaScript动态改变的内容 ✨<br>你学会了吗？";
+            textElement.style.color = '#ff6700';
+        }
+
+        // 随机背景颜色
+        function randomColor() {
+            const colors = ['#ff6700', '#ff9e00', '#4caf50', '#2196f3', '#9c27b0', '#e91e63'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            // 创建渐变背景
+            document.body.style.background = `linear-gradient(135deg, ${randomColor}, #000)`;
+            
+            // 3秒后恢复原背景
+            setTimeout(() => {
+                document.body.style.background = "url('http://logo.kf.waterchisato.top/tybj.jpg') center/cover fixed";
+            }, 3000);
+        }
+
+        // 页面加载时的欢迎提示
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                alert("欢迎！这是一个包含CSS动画和JS交互的网页！\n点击按钮试试看！");
+            }, 1000);
+        });
+
+        // 鼠标移动视差效果
+        document.addEventListener('mousemove', function(e) {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            document.querySelector('.container').style.transform = 
+                `perspective(1000px) rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+    </script>
